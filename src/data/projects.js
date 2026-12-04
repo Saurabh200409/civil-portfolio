@@ -1,7 +1,8 @@
 // नवीन project add करायचा असेल तर फक्त इथे एक object add करा.
 // image: public/projects/ फोल्डरमध्ये फोटो टाका आणि "/projects/photo1.jpg" असं लिहा (optional).
 export const engineer = {
-  name: "Er. Tumche Naav",
+  brand: "Livora",
+  name: "Er. Aniket Deshmukh",
   title: "Civil Engineer",
   city: "Nashik, Maharashtra",
   phone: "+91 98765 43210",

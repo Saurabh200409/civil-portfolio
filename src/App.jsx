@@ -35,7 +35,7 @@ export default function App() {
     <div className="bg-stone-100 text-slate-800 min-h-screen">
       <Navbar expand="md" className="bg-slate-900 sticky-top" variant="dark">
         <Container>
-          <Navbar.Brand href="#home" className="font-bold tracking-tight">{engineer.name}</Navbar.Brand>
+          <Navbar.Brand href="#home" className="font-bold tracking-tight">{engineer.brand}</Navbar.Brand>
           <Navbar.Toggle aria-controls="nav" />
           <Navbar.Collapse id="nav">
             <Nav className="ms-auto">
@@ -140,7 +140,7 @@ export default function App() {
       </section>
 
       <footer className="py-4 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} {engineer.name}
+      © {new Date().getFullYear()} {engineer.brand}
       </footer>
 
       {/* Project detail */}
