@@ -10,9 +10,9 @@ const NAV_ITEMS = [
 
 /**
  * Clean white sticky navbar with smooth hover effects, refined typography,
- * active section indicator, and quick contact CTA.
+ * active section indicator, and support for navigating back from detail pages.
  */
-export default function SiteNavbar({ brand, phone }) {
+export default function SiteNavbar({ brand, activeSection, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [expanded, setExpanded] = useState(false);
@@ -37,6 +37,14 @@ export default function SiteNavbar({ brand, phone }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleLinkClick = (e, sectionId) => {
+    setExpanded(false);
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(sectionId);
+    }
+  };
+
   return (
     <Navbar
       expand="md"
@@ -52,7 +60,7 @@ export default function SiteNavbar({ brand, phone }) {
       <Container>
         <Navbar.Brand
           href="#home"
-          onClick={() => setExpanded(false)}
+          onClick={(e) => handleLinkClick(e, "home")}
           className="!m-0 !p-0 text-2xl font-extrabold tracking-tight text-slate-900 hover:text-slate-700 transition-colors"
         >
           {brand}
@@ -66,12 +74,13 @@ export default function SiteNavbar({ brand, phone }) {
         <Navbar.Collapse id="main-nav" className="mt-3 md:mt-0">
           <Nav className="ms-auto items-md-center gap-1 md:gap-2">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+              const currentActive = activeSection || activeId;
+              const isActive = currentActive === item.id;
               return (
                 <Nav.Link
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => setExpanded(false)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   className={`nav-link-fancy relative rounded-lg px-3.5 py-2 text-[15px] md:text-base font-medium tracking-tight transition-all duration-200 ${
                     isActive
                       ? "!text-slate-950 font-semibold bg-slate-100/90"
@@ -87,39 +96,6 @@ export default function SiteNavbar({ brand, phone }) {
                 </Nav.Link>
               );
             })}
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-2 md:pt-0 md:ms-3 md:pl-4 md:border-l md:border-slate-200">
-              {phone && (
-                <a
-                  href={`tel:${phone}`}
-                  className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 no-underline hover:border-slate-300 hover:bg-slate-100 hover:text-slate-950 transition-all duration-200"
-                >
-                  {phone}
-                </a>
-              )}
-
-              <a
-                href="#contact"
-                onClick={() => setExpanded(false)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-[15px] font-semibold text-white no-underline shadow-sm hover:bg-slate-800 hover:-translate-y-0.5 hover:shadow transition-all duration-200"
-              >
-                Get Quote
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-            </div>
           </Nav>
         </Navbar.Collapse>
       </Container>
