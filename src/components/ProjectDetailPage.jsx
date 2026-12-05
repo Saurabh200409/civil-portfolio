@@ -197,6 +197,7 @@ function FrontPhotoViewer({ media, title, onClose }) {
  */
 export default function ProjectDetailPage({
   project,
+  coverMedia,
   photos,
   onBack,
   onAddPhotos,
@@ -208,7 +209,10 @@ export default function ProjectDetailPage({
 
   const mediaItems = (photos || []).map(hydrateMediaItem).filter(Boolean);
   const frontMedia =
-    mediaItems.find((m) => !m.isVideo) || mediaItems[0] || null;
+    hydrateMediaItem(coverMedia) ||
+    mediaItems.find((m) => !m.isVideo) ||
+    mediaItems[0] ||
+    null;
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files || []);

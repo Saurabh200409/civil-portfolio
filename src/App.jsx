@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { engineer, projects } from "./data/projects";
+import masterMedia from "virtual:master-media";
 import SiteNavbar from "./components/SiteNavbar";
 import ProjectDetailPage from "./components/ProjectDetailPage";
 import {
@@ -12,14 +13,42 @@ import {
 } from "./utils/photoStorage";
 
 function getProjectMedia(project, extraGalleries) {
-  const staticItems = [project.image, ...(project.gallery || [])]
+  const folderBundle =
+    (project.folder && masterMedia?.projects?.[project.folder]) || {
+      card: [],
+      gallery: [],
+      video: [],
+    };
+
+  const cardItems = [...folderBundle.card, project.image]
     .filter(Boolean)
     .map(hydrateMediaItem)
     .filter(Boolean);
+
+  const galleryItems = [
+    ...folderBundle.gallery,
+    ...folderBundle.video,
+    ...(project.gallery || []),
+  ]
+    .filter(Boolean)
+    .map(hydrateMediaItem)
+    .filter(Boolean);
+
   const uploaded = (extraGalleries[project.id] || [])
     .map(hydrateMediaItem)
     .filter(Boolean);
-  return [...staticItems, ...uploaded];
+
+  const allGallery = [...galleryItems, ...uploaded];
+  const coverMedia =
+    cardItems[0] ||
+    allGallery.find((m) => !m.isVideo) ||
+    allGallery[0] ||
+    null;
+
+  return {
+    coverMedia,
+    galleryItems: allGallery,
+  };
 }
 
 function smoothScrollToY(targetY, duration = 550) {
@@ -222,7 +251,11 @@ export default function App() {
   };
 
   const selectedProject = projects.find((p) => p.id === selectedId) || null;
-  const engineerPhoto = uploadedEngineerPhoto || engineer.photo;
+  const selectedMedia = selectedProject
+    ? getProjectMedia(selectedProject, extraGalleries)
+    : null;
+  const engineerPhoto =
+    uploadedEngineerPhoto || masterMedia?.engineerPhoto || engineer.photo;
 
   return (
     <div className="bg-white text-slate-900 min-h-screen flex flex-col">
@@ -235,7 +268,8 @@ export default function App() {
       {selectedProject ? (
         <ProjectDetailPage
           project={selectedProject}
-          photos={getProjectMedia(selectedProject, extraGalleries)}
+          coverMedia={selectedMedia.coverMedia}
+          photos={selectedMedia.galleryItems}
           onBack={() => navigateToSection("projects")}
           onAddPhotos={handleAddProjectPhotos}
         />
@@ -340,9 +374,7 @@ export default function App() {
 
               <Row className="g-4">
                 {projects.map((project) => {
-                  const projectMedia = getProjectMedia(project, extraGalleries);
-                  const coverMedia =
-                    projectMedia.find((m) => !m.isVideo) || projectMedia[0] || null;
+                  const { coverMedia } = getProjectMedia(project, extraGalleries);
                   return (
                     <Col key={project.id} sm={6} lg={4}>
                       <ProjectCard

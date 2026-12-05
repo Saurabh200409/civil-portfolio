@@ -1,6 +1,8 @@
-// To add your own photos permanently:
-// 1. Place engineer photo in public/engineer.jpg and set photo: "/engineer.jpg"
-// 2. Place project photos in public/projects/ and set image: "/projects/main.jpg" and gallery: ["/projects/1.jpg", "/projects/2.jpg"]
+// Folder structure inside public/master/ (automatically detected on dev & Vercel build):
+// - public/master/engineer/                  -> Engineer portrait shown on Home right side
+// - public/master/<folder>/card/             -> Home card photo & front detail photo
+// - public/master/<folder>/gallery/          -> All project photos shown inside the project page
+// - public/master/<folder>/video/            -> All project videos shown inside the project page
 
 export const engineer = {
   brand: "Livora",
@@ -10,7 +12,7 @@ export const engineer = {
   phone: "+91 98765 43210",
   email: "engineer@example.com",
   experience: 8,
-  photo: "", // e.g. "/engineer.jpg"
+  photo: "",
   tagline: "Thoughtful residential engineering built with precision, strength, and timeless design.",
   about:
     "Over 8 years of specialized experience in architectural planning, structural engineering, cost estimation, and turnkey site execution for modern row houses and custom bungalows. Every project is delivered with strict quality control, structural safety, and transparent timelines.",
@@ -24,6 +26,7 @@ export const engineer = {
 export const projects = [
   {
     id: 2,
+    folder: "vakratund-niwas",
     title: "Vakratund Niwas",
     category: "Bungalow",
     location: "Sinnar, Nashik",
@@ -37,6 +40,7 @@ export const projects = [
   },
   {
     id: 3,
+    folder: "anandwan-heritage-bungalow",
     title: "Anandwan Heritage Bungalow",
     category: "Bungalow",
     location: "College Road, Nashik",
@@ -50,6 +54,7 @@ export const projects = [
   },
   {
     id: 4,
+    folder: "serene-hills-villa-bungalow",
     title: "Serene Hills Villa Bungalow",
     category: "Bungalow",
     location: "Trimbak Road, Nashik",
